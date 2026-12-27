@@ -1,0 +1,135 @@
+
+/* Enterprises use the existing paper panels, task chips and beveled controls. */
+.office-status.version-area { position:relative; color:#111; z-index:40; }
+.office-status button.header-date{
+  color:#111; background:#f2efe8; border:2px solid #111; padding:7px 10px;
+}
+.office-status button.header-date { font:inherit; font-size:clamp(15px,1.6vw,22px); }
+.office-status button.header-date:hover{ background:#111; color:white; }
+
+.panel-content.pmo-body { padding:clamp(12px,1.45vw,22px); color:#111; background:white; font-size:14px; line-height:1.5; scrollbar-gutter:stable; }
+.pmo-body .panel-title { margin:0 0 10px; padding:0 32px 8px 0; }
+.pmo-body .panel-title h2 { font-size:clamp(19px,1.8vw,24px); line-height:1.25; }
+.pmo-body .overview-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:0 0 12px; }
+.pmo-body .dashboard-metric { background:#fff;display:grid;gap:3px;color:#111;min-height:76px; padding:6px 2px;text-align:center;border:1px solid #111; }
+.pmo-body .dashboard-metric strong { font-size:26px; line-height:1.15; }
+.pmo-body .dashboard-metric span {font-size:12px; color:inherit;}
+.pmo-body .dashboard-metric:hover,.pmo-tabs button[aria-pressed=true],.pmo-row .check-box[aria-pressed=true] {background:#111;color:white;}
+.pmo-body :is(button,select,textarea,summary):focus-visible,.office-status button:focus-visible { outline:2px dashed #111;outline-offset:2px; }
+.pmo-body .history-note { border-left:2px solid; padding:3px 9px; margin:10px 0;font-size:13px; }
+.pmo-tabs {display:flex; gap:5px; flex-wrap:wrap; padding:8px 0;}
+.pmo-body :is(button,select,textarea) { color:#111; background:white; border:1px solid; padding:4px 6px; max-width:100%; font-size:13px; min-height:28px;}
+
+.pmo-body .follow-list { margin-top:9px; gap:7px;max-height:none;overflow:visible; }
+.pmo-body .pmo-row { grid-template-columns:18px 4px minmax(0,1fr); gap:8px; padding:10px; font-size:14px; line-height:1.52; background:white; overflow-wrap:anywhere; }
+.pmo-body button.check-box {width:18px;min-width:18px;height:18px;min-height:0;padding:0;line-height:15px; margin-top:2px;}
+.pmo-row .item-main {display:grid; gap:4px;}
+.pmo-row .item-title-line {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px;}
+.pmo-row .risk-sq {width:4px;height:100%;margin:0;background:#111;}
+.pmo-row .marker-none {background:transparent;}
+.pmo-row .marker-assignment {background:repeating-linear-gradient(#111 0 5px,transparent 5px 9px)}
+.pmo-row .marker-dataQuality {background:transparent;border:1px solid}
+.pmo-row .marker-routine {background:#aaa}
+.pmo-row .status-chip {color:#111; background:#fff; font-size:12px; padding:1px 5px;border:1px solid}
+.pmo-row .marker-delivery + .item-main .status-chip {color:white;background:#111}
+.pmo-body .pmo-row.handled {background:#f2efe8}
+.pmo-body summary {font-weight:bold;cursor:pointer;font-size:13px; padding:3px 0;}
+
+.pmo-person {display:flex;gap:12px;align-items:center;justify-content:center; margin:6px 0 12px;}
+.pmo-person img {max-width:24%;border:1px solid;}
+
+.pmo-body .tally {font-size:13px;line-height:1.6;}
+
+@media(max-width:720px) {
+
+  .office-header .office-brand h1 {font-size:clamp(13px,3.6vw,19px)}
+  .office-status button.header-date {font-size:14px;padding:6px;}
+  .desktop .taskbar .task-button {width:auto;flex:1;}
+  .desktop .office-header{gap:4px}
+  .pmo-body .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  .desktop .brand-avatar{width:34px;height:34px}
+}
+
+.desktop .office-person-label{font-size:clamp(10px, .82vw, 12px);padding:2px 4px;}
+
+.pmo-body div.dashboard-metric, .pmo-body div.dashboard-metric:hover{cursor:default;background:#f4f1eb;color:#111}
+.pmo-body .item-row .item-main {margin:0}
+.pmo-body .pmo-row .item-title-line strong {font-size:15px}
+.pmo-body button.check-box {display:grid;place-items:center;}
+.desktop .office-status .header-date {border-radius:0}
+@media(max-width:860px){
+ .desktop .office-person-label{font-size:clamp(8px,1.2vw,10px);padding:1px 2px;}
+
+ .pmo-body .item-row {padding:8px;gap:6px}
+ .panel-content.pmo-body {font-size:13px}
+}
+
+/* Keep the office hotspots fixed. Fit two short label lines within each desk. */
+.desktop .office-person-label {
+  display:grid; gap:1px; top:-18px; left:50%; transform:translateX(-50%);
+  text-align:center; width:max-content; max-width:11cqw; line-height:1.15;
+  font-size:clamp(9px,.78vw,12px); padding:2px 4px;
+}
+
+.pmo-body h3 {font-size:16px;line-height:1.4;margin:15px 0 6px;border-top:1px solid #111;padding-top:9px}
+.pmo-body .overview-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.pmo-body .dashboard-metric {min-height:68px}
+.pmo-body .stages {display:grid;gap:1px;margin:6px 0}
+.pmo-body .stages button {
+  display:grid;align-items:center;grid-template-columns:8em minmax(0,1fr) 2em;
+  gap:8px;border:0;min-height:24px;padding:3px;text-align:left;
+}
+.stages i {height:6px;background:#eeeae2}
+.stages b {display:block;background:#111;height:100%}
+.stages strong {text-align:right}
+.pmo-body .action-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pmo-body .action-grid button {display:flex;justify-content:space-between;align-items:center;padding:6px 10px}
+.pmo-body :is(.pmo-tabs button,.action-grid button,.stages button,.report-desk button):hover:not(:disabled){background:#111;color:#fff}
+.stages button:hover b {background:#999}
+.pmo-body .inspection{margin:12px 0;border-top:1px dashed;padding-top:6px}
+.pmo-body .history-note,.pmo-body .task-ref {font-size:13px;color:#444}
+
+.pmo-body .pmo-person img {width:78px;max-height:104px;object-fit:contain}
+.pmo-body .follow-list {display:grid;grid-auto-rows:max-content;align-content:start}
+.pmo-body .pmo-tabs {align-items:center}
+.pmo-body .pmo-tabs select {flex:0 1 auto}
+.pmo-body .pmo-row .item-main {min-width:0}
+@media(max-width:850px) {
+ .desktop .office-person-label {font-size:clamp(6px,1.65cqw,10px);top:-10px;padding:1px}
+ .pmo-body .dashboard-metric span {font-size:11px}
+ .pmo-body .action-grid button {padding:4px}
+}
+
+.pmo-body .pmo-person img {height:88px;width:70px}
+
+.pmo-body .task-ref {font-variant-numeric:tabular-nums}
+.pmo-body details[open] > summary {margin-bottom:5px}
+.pmo-body .dashboard-metric:hover span {color:inherit}
+
+.pmo-body .semantic-facts {display:flex;flex-wrap:wrap;gap:4px 16px;margin:1px 0 2px;font-size:13px}
+.pmo-body .semantic-facts div {display:flex;flex-wrap:wrap;column-gap:5px;align-items:baseline}
+.pmo-body .semantic-facts dt {color:#525252;font-weight:normal}
+.pmo-body .semantic-facts dd {margin:0;font-weight:600;color:#171716;font-variant-numeric:tabular-nums}
+.pmo-body .next-step {line-height:1.55}
+.pmo-body .pmo-row .item-title-line strong {white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+
+.desktop .office-person-label {max-width:11.5cqw;font-size:clamp(8px,1.65cqw,11px)}
+.pmo-body .pmo-row textarea {width:100%;padding:6px;margin:4px 0;resize:vertical;line-height:1.4;box-sizing:border-box}
+.pmo-body .seat-jump {float:right;min-height:24px}
+.desktop footer.taskbar button.task-button {width:auto;min-width:0;padding:4px 10px;white-space:nowrap}
+.pmo-body .next-step {line-height:1.6}
+@media(max-width:720px){.desktop footer.taskbar button.task-button {font-size:10px;padding:3px;white-space:normal}}
+
+.pmo-body .pmo-person.role-card img {
+  width:min(100%,390px);max-width:100%;height:auto;max-height:none;border:0;
+  display:block;object-fit:contain;
+}
+
+.desktop .hotspot-computer .seat-badge {
+  position:absolute;right:0;top:0;transform:translate(35%,-35%);
+  display:grid;place-items:center;pointer-events:none;
+  background:white;color:#111;border:1px solid #111;
+  font:bold clamp(9px,2cqw,13px)/1 Arial,sans-serif;
+  min-width:1.45em;height:1.45em;padding:0 2px;
+}

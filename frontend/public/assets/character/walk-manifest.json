@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-06-02T08:53:22.893Z",
+  "frameDurationMs": 190,
+  "speedPxPerSecond": 300,
+  "idleFrame": "/assets/character/kenney-player/tile_0011.png",
+  "directions": {
+    "walk-right": [
+      "/assets/character/kenney-player/tile_0008.png",
+      "/assets/character/kenney-player/tile_0009.png",
+      "/assets/character/kenney-player/tile_0010.png"
+    ],
+    "walk-left": [
+      "/assets/character/kenney-player/tile_0008-left.png",
+      "/assets/character/kenney-player/tile_0009-left.png",
+      "/assets/character/kenney-player/tile_0010-left.png"
+    ],
+    "walk-down": [
+      "/assets/character/kenney-player/tile_0008.png",
+      "/assets/character/kenney-player/tile_0009.png",
+      "/assets/character/kenney-player/tile_0010.png"
+    ],
+    "walk-up": [
+      "/assets/character/kenney-player/tile_0008.png",
+      "/assets/character/kenney-player/tile_0009.png",
+      "/assets/character/kenney-player/tile_0010.png"
+    ]
+  }
+}
