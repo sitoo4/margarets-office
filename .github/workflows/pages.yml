@@ -59,7 +59,10 @@ jobs:
           data['followUps'] = {k: pick(v, 'taskId rule role personIds question collaborators') for k, v in data['followUps'].items()}
           data['reportCandidates'] = {k: pick(v, 'taskId') for k, v in data['reportCandidates'].items()}
           save('versions.json', {'snapshots': [meta]})
-          save(meta['snapshotId'] + '.json', pick(data, 'contract snapshot tasks risks followUps reportCandidates summary'))
+          snapshot = pick(data, 'contract snapshot tasks risks followUps reportCandidates summary')
+          snapshot['history'] = pick(data['history'], 'available')
+          assert snapshot['history']['available'] is False, 'Review history before publishing a multi-version demo'
+          save(meta['snapshotId'] + '.json', snapshot)
 
           for path in site.rglob('*'):
               if path.suffix not in ('.html', '.js', '.css', '.json'):
