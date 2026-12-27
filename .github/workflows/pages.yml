@@ -1,0 +1,89 @@
+name: Publish office
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the office under the repository path
+        working-directory: frontend
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npx vite build
+      - name: Export only simulated display fields
+        working-directory: backend
+        run: |
+          pip install pandas==2.3.3 numpy==2.3.5 pydantic==2.12.5 fastapi==0.124.2
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          from fastapi.encoders import jsonable_encoder
+          from app.services.inspection import build
+
+          site = Path('../frontend/dist')
+          base = '/' + os.environ['GITHUB_REPOSITORY'].split('/')[1] + '/'
+          data = jsonable_encoder(build())
+          meta = data['snapshot']
+          assert meta['source'] == 'simulation' and len(data['tasks']) == 75
+          assert re.fullmatch('[A-Za-z0-9_-]+', meta['snapshotId'])
+
+          def pick(obj, keys):
+              return {k: obj[k] for k in keys.split() if k in obj}
+
+          def save(name, obj):
+              (site / name).write_text(json.dumps(obj, ensure_ascii=False), encoding='utf8')
+
+          for key, task in data['tasks'].items():
+              item = pick(task, 'taskId source roles followUpIds ruleHits attention')
+              item['normalized'] = pick(task['normalized'], 'status acceptanceDate commitmentDate releaseDate actualFinishDate plannedFinishDate plannedTestDate plannedStartDate')
+              item['raw'] = pick(task['raw'], '14')
+              data['tasks'][key] = item
+          data['risks'] = [pick(r, 'taskId label rule kind evidence') for r in data['risks']]
+          data['followUps'] = {k: pick(v, 'taskId rule role personIds question collaborators') for k, v in data['followUps'].items()}
+          data['reportCandidates'] = {k: pick(v, 'taskId') for k, v in data['reportCandidates'].items()}
+          save('versions.json', {'snapshots': [meta]})
+          save(meta['snapshotId'] + '.json', pick(data, 'contract snapshot tasks risks followUps reportCandidates summary'))
+
+          for path in site.rglob('*'):
+              if path.suffix not in ('.html', '.js', '.css', '.json'):
+                  continue
+              text = path.read_text(encoding='utf8').replace('/assets/', base + 'assets/')
+              if path.suffix == '.js':
+                  api = '/api/pmo/snapshots'
+                  text = text.replace(api + '/', base).replace(api, base + 'versions.json')
+                  pattern = r'encodeURIComponent[(][a-zA-Z0-9_$]+[.]snapshotId[)]'
+                  text, count = re.subn(pattern, lambda m: m.group() + '+".json"', text)
+                  assert count == 1, 'Check snapshot URL generation'
+              path.write_text(text, encoding='utf8')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
