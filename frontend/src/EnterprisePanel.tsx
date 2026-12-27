@@ -139,13 +139,6 @@ function Overview({office,show}:{office:OfficeData;show:(rows:Task[],name:string
     <h3>按行动查看</h3>
     <div className="action-grid">{kinds.map(k=><button key={k}
       onClick={()=>show(queue.filter(t=>t.attention===k),categories[k])}>{categories[k]} <b>{queue.filter(t=>t.attention===k).length}</b></button>)}</div>
-    <details><summary>历史变化</summary>
-    <p className="history-note">{data.history.available ? data.history.reason : "暂无可比快照，新增、移出和阶段变化待核实。"}</p>
-    </details>
-    <details className="inspection"><summary>巡检详情</summary>
-      <p>{summary.ruleHits} 次命中 · {summary.followUps} 条事项 · {summary.reportCandidates} 条日报候选</p>
-      <p>观察日取自表内最后更新日期，未经导出日期核实。跟进范围覆盖全部阶段。</p>
-    </details>
   </>;
 }
 
