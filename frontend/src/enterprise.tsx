@@ -69,6 +69,16 @@ const fixedSeats = [
   ["P006","鹿先生",deerCard],["P037","兔子先生",rabbitCard],["seat08","鸽子夫人",pigeonCard],["P028","野鸡女士",pheasantCard],
   [self,"PMO",pmoCard],["P009","Mr.Owl",owlCard],["P015","哈维",harveyCard]
 ] as const;
+// Warm the same URLs the contact panel uses, after the snapshot is ready.
+function preloadSeatCards() {
+  for (const [, , src] of fixedSeats) {
+    const image = new Image();
+    image.fetchPriority = "low";
+    image.decoding = "async";
+    image.src = src;
+  }
+}
+
 export const titleKey=(task:Task)=>task.taskId.replace(/-demo-v1:R(\d+)$/,"-v1:R$1");
 export const recordKey=(t:Task)=>t.recordId ?? t.taskId;
 
@@ -168,6 +178,7 @@ export function useSnapshots() {
             Object.entries(value.tasks).some(([id,t]) => id !== t.taskId || t.followUpIds.some(key =>
               value.followUps[key]?.taskId !== id || value.reportCandidates[key]?.taskId !== id))) throw new Error();
         setData(value);
+        preloadSeatCards();
       } catch {
         if (!signal.aborted) setError("快照加载失败，请检查本机巡检服务和文件版本。");
       } finally {
