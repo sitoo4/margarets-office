@@ -17,15 +17,16 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Build the office under the repository path
         working-directory: frontend
         run: |
-          npm install --ignore-scripts --no-audit --no-fund
-          npx vite build
+          npm install -g pnpm@10
+          pnpm install --no-frozen-lockfile --ignore-scripts
+          pnpm exec vite build
       - name: Export only simulated display fields
         working-directory: backend
         run: |
